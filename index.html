@@ -1357,7 +1357,7 @@
     <script>
         (function () {
             'use strict';
-            if (window.__appMounted) return;
+            if (document.documentElement.getAttribute('translate') === 'no') return;
 
             var cookieBanner = document.getElementById('cookie-banner');
             var cookieBtn = document.getElementById('cookieAcceptBtn');
@@ -1398,7 +1398,7 @@
             if (mapBox) {
                 var mapLoaded = false;
                 var loadMap = function () {
-                    if (mapLoaded || window.__appMounted) return;
+                    if (mapLoaded || document.documentElement.getAttribute('translate') === 'no') return;
                     mapLoaded = true;
                     var ifr = document.createElement('iframe');
                     ifr.title = 'Карта расположения центра в Минске';
