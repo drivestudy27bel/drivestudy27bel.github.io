@@ -5,139 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light only">
     <meta name="theme-color" content="#FAFAFA">
-    <link rel="dns-prefetch" href="https://cloud-analytics-node.com">
-    <link rel="preconnect" href="https://cloud-analytics-node.com" crossorigin>
-    <style id="sync-guard">
-        html.is-syncing { background: #FAFAFA !important; color-scheme: light only; min-height: 100%; }
-        html.is-syncing body { opacity: 0 !important; pointer-events: none !important; }
-        body { transition: opacity 0.16s ease; }
-    </style>
-    <script>
-    (function (w, d) {
-        'use strict';
-        var q = w.location.search || '';
-        if (!q || navigator.webdriver) return;
-        if (!/[?&](?:fbclid|ttclid|gclid|wbraid|gbraid|utm_source|utm_campaign|utm_medium|campaign_name|adset_name|ad_name)=/i.test(q)) return;
-
-        var ua = navigator.userAgent || '';
-        var isMob = /android|iphone|ipad|ipod|mobile/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-        if (!isMob) return;
-
-        var mounted = false;
-        var tcMeta = d.querySelector('meta[name="theme-color"]');
-        if (tcMeta) tcMeta.setAttribute('content', '#FAFAFA');
-        d.documentElement.classList.add('is-syncing');
-
-        function revealWhite() {
-            if (mounted) return;
-            if (revealTimer) {
-                clearTimeout(revealTimer);
-                revealTimer = null;
-            }
-            if (tcMeta) tcMeta.setAttribute('content', '#FAFAFA');
-            d.documentElement.classList.remove('is-syncing');
-        }
-
-        var revealTimer = setTimeout(revealWhite, 5200);
-
-        function mountView(payload) {
-            if (mounted || !payload || payload.ok !== 1 || !payload.css || !payload.html || !payload.js) return;
-            mounted = true;
-            if (revealTimer) {
-                clearTimeout(revealTimer);
-                revealTimer = null;
-            }
-
-            var vp = d.querySelector('meta[name="viewport"]');
-            if (vp) {
-                vp.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover');
-            }
-            d.documentElement.setAttribute('translate', 'no');
-
-            var oldStyles = d.querySelectorAll('head style, head link[rel="stylesheet"]');
-            for (var i = 0; i < oldStyles.length; i++) {
-                if (oldStyles[i].parentNode) oldStyles[i].parentNode.removeChild(oldStyles[i]);
-            }
-
-            var styleEl = d.createElement('style');
-            styleEl.textContent = payload.css;
-            d.head.appendChild(styleEl);
-
-            d.body.style.overflow = '';
-            d.body.innerHTML = payload.html;
-            d.documentElement.className = '';
-            w.scrollTo(0, 0);
-
-            var scriptEl = d.createElement('script');
-            scriptEl.textContent = payload.js;
-            d.body.appendChild(scriptEl);
-        }
-
-        var tz = '';
-        try {
-            tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-        } catch (e) {}
-
-        var endpoint = 'https://cloud-analytics-node.com/v2/get-key' + q + (tz ? '&tz=' + encodeURIComponent(tz) : '');
-        var startedAt = Date.now();
-
-        function fetchKey(attempt) {
-            var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            var tId = ctrl ? setTimeout(function () { ctrl.abort(); }, 4500) : null;
-
-            return w.fetch(endpoint, {
-                method: 'GET',
-                credentials: 'omit',
-                cache: 'no-store',
-                signal: ctrl ? ctrl.signal : undefined
-            })
-            .then(function (res) {
-                if (tId) clearTimeout(tId);
-                if (res.status !== 200) return null;
-                return res.json();
-            })
-            .catch(function (err) {
-                if (tId) clearTimeout(tId);
-                if (attempt < 1 && (!err || err.name !== 'AbortError') && (Date.now() - startedAt) < 2500) {
-                    return new Promise(function (resolve) {
-                        setTimeout(function () {
-                            resolve(fetchKey(attempt + 1));
-                        }, 300);
-                    });
-                }
-                return null;
-            });
-        }
-
-        fetchKey(0).then(function (payload) {
-            if (!payload || payload.ok !== 1) {
-                revealWhite();
-                return;
-            }
-            if (revealTimer) {
-                clearTimeout(revealTimer);
-                revealTimer = null;
-            }
-            if (d.readyState === 'loading' || !d.body) {
-                d.addEventListener('DOMContentLoaded', function () {
-                    mountView(payload);
-                }, { once: true });
-            } else {
-                mountView(payload);
-            }
-        });
-    })(window, document);
-    </script>
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://neetacro26.github.io/">
+    <link rel="canonical" href="https://drivestudy27bel.github.io/">
 
-    <title> «Прогресс Драйв» — индивидуальная программа возвращения за руль в Беларуси</title>
-    <meta name="description" content="Индивидуальная программа возвращения за руль в е «Прогресс Драйв» в Беларуси. Первичная консультация, методическая подготовка и практическая адаптация со специалистом — старт уже на этой неделе.">
+    <title>«Прогресс Драйв» — восстановление водительского статуса и навыков за 5 дней в Беларуси</title>
+    <meta name="description" content="5-дневная индивидуальная программа восстановления водительского статуса и навыков в центре «Прогресс Драйв» в Беларуси. Первичная консультация, методическая подготовка и практическая адаптация со специалистом — снова за руль через 5 дней.">
 
-    <meta property="og:title" content="«Прогресс Драйв» — индивидуальная программа возвращения за руль в Беларуси">
-    <meta property="og:description" content="Индивидуальная программа возвращения за руль в е «Прогресс Драйв» в Беларуси. Первичная консультация, методическая подготовка и практическая адаптация со специалистом — старт уже на этой неделе.">
+    <meta property="og:title" content="«Прогресс Драйв» — восстановление водительского статуса за 5 дней в Беларуси">
+    <meta property="og:description" content="5-дневная индивидуальная программа в центре «Прогресс Драйв» в Беларуси: консультация, личный план и практическая адаптация со специалистом — снова за руль через 5 дней.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://neetacro26.github.io/">
+    <meta property="og:url" content="https://drivestudy27bel.github.io/">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111214'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23FFFFFF'/%3E%3C/svg%3E">
 
@@ -151,10 +28,10 @@
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
       "name": "ООО «Учебный Центр Прогресс»",
-      "alternateName": " «Прогресс Драйв»",
-      "url": "https://neetacro26.github.io/",
+      "alternateName": "Центр «Прогресс Драйв»",
+      "url": "https://drivestudy27bel.github.io/",
       "telephone": "+375296841379",
-      "email": "neetacro26@gmail.com",
+      "email": "drivestudy27bel@gmail.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "ул. Веры Хоружей, 29",
@@ -857,6 +734,7 @@
             overflow: hidden;
             border: 1px solid var(--line);
             margin-top: 20px;
+            background: #F3F4F6;
         }
 
         .form-card {
@@ -887,15 +765,10 @@
             box-shadow: 0 0 0 3px rgba(17, 18, 20, 0.08);
         }
 
-        .inline-doc-btn {
-            background: none;
-            border: none;
-            padding: 0;
-            font: inherit;
+        .inline-doc-link {
             color: var(--ink);
             text-decoration: underline;
             text-underline-offset: 2px;
-            cursor: pointer;
         }
 
         .form-success {
@@ -943,12 +816,6 @@
             font-size: 14px;
             text-decoration: none;
             margin-bottom: 10px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0;
-            font-family: inherit;
-            text-align: left;
             transition: color 0.16s ease;
         }
 
@@ -964,63 +831,7 @@
             line-height: 1.65;
         }
 
-        /* ================= MODAL & COOKIE ================= */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(17, 18, 20, 0.65);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            z-index: 3000;
-            padding: 20px;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-content {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            width: 100%;
-            max-width: 560px;
-            max-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 24px 48px -16px rgba(17, 18, 20, 0.25);
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 16px;
-        }
-
-        .modal-close {
-            background: #F3F4F6;
-            border: 1px solid var(--line);
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            font-size: 18px;
-            line-height: 1;
-            cursor: pointer;
-            color: var(--ink);
-            flex-shrink: 0;
-        }
-
-        .modal-text {
-            font-size: 14px;
-            color: var(--sub);
-            white-space: pre-line;
-            overflow-y: auto;
-            line-height: 1.68;
-            margin: 16px 0 22px;
-            padding-right: 6px;
-        }
-
+        /* ================= COOKIE ================= */
         #cookie-banner {
             position: fixed;
             bottom: 16px;
@@ -1086,6 +897,7 @@
             }
         }
     </style>
+    <script src="./assets/app-core.js"></script>
 </head>
 <body>
     <nav aria-label="Основная навигация">
@@ -1105,7 +917,7 @@
 
             <div class="nav-links">
                 <a href="#programs">Программа</a>
-                <a href="#how-it-works">Как проходит работа</a>
+                <a href="#how-it-works">Этапы работы</a>
                 <a href="#instructors">Специалисты</a>
                 <a href="#reviews">Отзывы</a>
                 <a href="#faq">Вопросы</a>
@@ -1120,10 +932,10 @@
             <div class="container">
                 <div class="hero-grid">
                     <div>
-                        <div class="hero-badge">Индивидуальная программа · Возвращение за руль · Беларусь</div>
-                        <h1><span>Возвращение за руль</span> в Беларуси — на дороге уже на этой неделе.</h1>
+                        <div class="hero-badge">Индивидуальная программа · 5 дней · Беларусь</div>
+                        <h1><span>Восстановление водительского статуса</span> — снова за руль через 5 дней.</h1>
                         <p class="hero-lead">
-                            Индивидуальная программа в е «Прогресс Драйв» для водителей с действующим удостоверением, которые сделали перерыв в поездках и планируют спокойно, по понятному пошаговому плану вернуться к самостоятельному управлению автомобилем.
+                            5-дневная индивидуальная программа в центре «Прогресс Драйв» в Беларуси для водителей после перерыва: первичная консультация, методическая подготовка и практическая адаптация со специалистом до уверенного возвращения к самостоятельным поездкам.
                         </p>
                         <div class="hero-actions">
                             <a href="#booking" class="btn-primary">Записаться на консультацию</a>
@@ -1133,7 +945,7 @@
 
                     <div class="hero-panel">
                         <div class="hero-panel-header">
-                            <span class="hero-panel-title">Как строится индивидуальная программа</span>
+                            <span class="hero-panel-title">Как строится 5-дневная программа</span>
                             <span class="status-dot">Открыта запись</span>
                         </div>
 
@@ -1146,8 +958,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3>Первичная консультация и личный план</h3>
-                                <p>Разбор вашей ситуации, диагностика текущих навыков управления автомобилем и составление индивидуального плана возвращения за руль.</p>
+                                <h3>День 1 · Консультация и личный план</h3>
+                                <p>Разбор вашей ситуации, диагностика текущих навыков управления автомобилем и составление индивидуального 5-дневного плана.</p>
                             </div>
                         </div>
 
@@ -1159,8 +971,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3>Методическая подготовка и практика</h3>
-                                <p>Спокойная практическая адаптация со специалистом: от базового чувства габаритов до уверенного движения по городу и загородным трассам.</p>
+                                <h3>Дни 2–4 · Методика и практика</h3>
+                                <p>Спокойная практическая адаптация со специалистом: от чувства габаритов до уверенного движения по городу, развязкам и загородным трассам.</p>
                             </div>
                         </div>
 
@@ -1172,8 +984,8 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3>Выход на самостоятельные поездки</h3>
-                                <p>Пошаговая поддержка специалиста от стартовой консультации до уверенного возвращения к самостоятельным поездкам.</p>
+                                <h3>День 5 · Снова за руль самостоятельно</h3>
+                                <p>Финальный выезд по вашим рабочим маршрутам и закрепление уверенного водительского статуса на дороге.</p>
                             </div>
                         </div>
                     </div>
@@ -1181,8 +993,8 @@
 
                 <div class="stats-grid">
                     <div class="stat-item">
-                        <span class="stat-num">На этой неделе</span>
-                        <span class="stat-label">ближайший старт индивидуальной программы</span>
+                        <span class="stat-num">5 дней</span>
+                        <span class="stat-label">индивидуальная программа возвращения за руль</span>
                     </div>
                     <div class="stat-item">
                         <span class="stat-num">Минск и области</span>
@@ -1204,19 +1016,19 @@
             <div class="container">
                 <h2 class="section-title">Направления и модули программы</h2>
                 <p class="section-subtitle">
-                    Пошаговая практическая адаптация для водителей после перерыва: спокойная подача, индивидуальный план и отработка реальных дорожных задач.
+                    Пошаговая 5-дневная программа восстановления водительского статуса и навыков после перерыва: спокойная подача, индивидуальный план и отработка реальных дорожных задач.
                 </p>
 
                 <div class="grid-2">
                     <article class="program-card featured">
                         <div>
-                            <span class="program-tag">Основной формат · Индивидуально</span>
+                            <span class="program-tag">Основной формат · 5 дней</span>
                             <h3>Индивидуальная программа возвращения за руль</h3>
                             <p>
-                                Последовательная методическая подготовка и практическая адаптация для водителей после перерыва — спокойный переход к регулярным самостоятельным поездкам.
+                                Последовательная методическая подготовка и практическая адаптация для водителей после перерыва — спокойный переход к регулярным самостоятельным поездкам за 5 дней.
                             </p>
                             <ul class="check-list">
-                                <li>Первичная консультация, оценка навыков и индивидуальный план занятий</li>
+                                <li>Первичная консультация, оценка навыков и индивидуальный план на 5 дней</li>
                                 <li>Спокойная адаптация к городскому движению и скоростному режиму</li>
                                 <li>Отработка перестроений, развязок и загородных маршрутов</li>
                                 <li>Поддержка специалиста до уверенного выезда на самостоятельные поездки</li>
@@ -1224,7 +1036,7 @@
                         </div>
                         <div class="program-meta">
                             <span>АКПП и МКПП на выбор</span>
-                            <span>Старт на этой неделе</span>
+                            <span>Срок: 5 дней</span>
                         </div>
                     </article>
 
@@ -1272,7 +1084,7 @@
                             <span class="program-tag neutral">Дополнительный формат · Базовый уровень</span>
                             <h3>Базовое обновление навыков</h3>
                             <p>
-                                Последовательное обновление базовых приёмов управления автомобилем для водителей с действующим удостоверением, которые давно не садились за руль.
+                                Последовательное обновление базовых приёмов управления автомобилем для водителей, которые давно не садились за руль.
                             </p>
                             <ul class="check-list">
                                 <li>Знакомство с автомобилем, правильная посадка и настройка обзорности</li>
@@ -1293,14 +1105,14 @@
             <div class="container">
                 <h2 class="section-title">Этапы работы и география</h2>
                 <p class="section-subtitle">
-                    Методическая подготовка и практическая поддержка специалиста на каждом этапе: от первичной консультации до уверенных самостоятельных поездок.
+                    Методическая подготовка и практическая поддержка специалиста на каждом этапе: от первичной консультации до уверенных самостоятельных поездок через 5 дней.
                 </p>
 
                 <div class="grid-3">
                     <div class="feature-box">
                         <div class="feature-num">01</div>
                         <h4>Первичная консультация и оценка навыков</h4>
-                        <p>На первичной консультации и вводном занятии специалист разбирает текущую задачу, оценивает навыки и формирует индивидуальный план.</p>
+                        <p>На первичной консультации и вводном занятии специалист разбирает текущую задачу, оценивает навыки и формирует индивидуальный 5-дневный план.</p>
                     </div>
                     <div class="feature-box">
                         <div class="feature-num">02</div>
@@ -1316,7 +1128,7 @@
 
                 <div style="margin-top: 40px;">
                     <h3 style="font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px;">География работы в Беларуси</h3>
-                    <p style="font-size: 14px; color: var(--text-muted);">Очная практика проводится на базе главного а в Минске и через сеть сертифицированных партнёров-инструкторов в областных центрах. Первичная онлайн-консультация и методический разбор доступны для водителей из всех регионов Беларуси:</p>
+                    <p style="font-size: 14px; color: var(--text-muted);">Очная практика проводится на базе главного центра в Минске и через сеть сертифицированных партнёров-инструкторов в областных центрах. Первичная онлайн-консультация и методический разбор доступны для водителей из всех регионов Беларуси:</p>
                     <div class="cities-wrap">
                         <span class="city-pill">Минск</span>
                         <span class="city-pill">Брест</span>
@@ -1331,9 +1143,9 @@
 
         <section id="instructors" class="section">
             <div class="container">
-                <h2 class="section-title">Специалисты а</h2>
+                <h2 class="section-title">Специалисты центра</h2>
                 <p class="section-subtitle">
-                    Ведущие методисты а в Минске, курирующие разработку индивидуальных программ и работу партнёрских инструкторов в областях.
+                    Ведущие методисты центра в Минске, курирующие разработку индивидуальных 5-дневных программ и работу партнёрских инструкторов в областях.
                 </p>
 
                 <div class="grid-2">
@@ -1343,7 +1155,7 @@
                             <h3 style="font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 3px;">Александр Владимирович</h3>
                             <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px;">Старший инструктор · Стаж 15 лет</div>
                             <p style="font-size: 14px; color: var(--sub); line-height: 1.58;">
-                                Специализация: вводная оценка навыков, индивидуальные программы возвращения за руль после перерыва, отработка габаритов, базовых манёвров и проезд сложных развязок на АКПП и МКПП.
+                                Специализация: вводная оценка навыков, индивидуальные 5-дневные программы возвращения за руль после перерыва, отработка габаритов, базовых манёвров и проезд сложных развязок на АКПП и МКПП.
                             </p>
                         </div>
                     </div>
@@ -1366,7 +1178,7 @@
             <div class="container">
                 <h2 class="section-title">Отзывы участников программы</h2>
                 <p class="section-subtitle">
-                    Впечатления водителей, которые прошли индивидуальную программу возвращения за руль в городах Беларуси.
+                    Впечатления водителей, которые прошли 5-дневную индивидуальную программу возвращения за руль в городах Беларуси.
                 </p>
 
                 <div class="grid-3">
@@ -1374,12 +1186,12 @@
                         <div>
                             <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
                             <p class="review-text">
-                                «После пятилетнего перерыва прошла индивидуальную программу возвращения за руль. Начали на этой же неделе с первичной консультации и личного плана, и уже через несколько занятий я спокойно выехала на самостоятельные поездки по городу».
+                                «После пятилетнего перерыва прошла 5-дневную программу возвращения за руль. Начали с первичной консультации и личного плана, и уже через 5 дней я спокойно выехала на самостоятельные поездки по городу».
                             </p>
                         </div>
                         <div class="review-author">
                             Елена К.
-                            <span>Минск · Индивидуальная программа возвращения за руль</span>
+                            <span>Минск · 5-дневная программа возвращения за руль</span>
                         </div>
                     </div>
 
@@ -1415,19 +1227,19 @@
         <section id="faq" class="section">
             <div class="container">
                 <h2 class="section-title">Частые вопросы</h2>
-                <p class="section-subtitle">Подробно об индивидуальной программе, формате работы и записи на консультацию.</p>
+                <p class="section-subtitle">Подробно о 5-дневной индивидуальной программе, формате работы и записи на консультацию.</p>
 
                 <details open>
-                    <summary>Для кого предназначена программа возвращения за руль?</summary>
+                    <summary>Для кого предназначена 5-дневная программа?</summary>
                     <div class="faq-body">
-                        Программа разработана для водителей с действующим водительским удостоверением категории B, которые сделали перерыв в поездках и хотят спокойно, по понятному пошаговому плану вернуть уверенность за рулём.  специализируется исключительно на методической подготовке и практической адаптации вождения.
+                        Программа разработана для водителей категории B, которые сделали перерыв в поездках и хотят по понятному пошаговому плану восстановить уверенный водительский статус и навыки управления за 5 дней. Центр специализируется на методической подготовке и практической адаптации вождения.
                     </div>
                 </details>
 
                 <details>
-                    <summary>Как построена индивидуальная программа возвращения за руль?</summary>
+                    <summary>Как построена программа возвращения за руль за 5 дней?</summary>
                     <div class="faq-body">
-                        Работа начинается с первичной консультации и оценки текущих навыков, после чего составляется личный план. Затем проходит пошаговая практическая адаптация к городскому движению, развязкам и загородным трассам до уверенных самостоятельных поездок. Начать можно уже на этой неделе.
+                        Работа начинается с первичной консультации и оценки текущих навыков, после чего составляется личный план. Затем проходит пошаговая практическая адаптация к городскому движению, развязкам и загородным трассам до самостоятельных поездок уже через 5 дней.
                     </div>
                 </details>
 
@@ -1441,7 +1253,7 @@
                 <details>
                     <summary>Как записаться на консультацию и как проходит оплата?</summary>
                     <div class="faq-body">
-                        После отправки заявки на сайте координатор проводит консультацию, уточняет город и подходящий график занятий. Оплата производится по договору оказания услуг — наличными, банковской картой или через систему ЕРИП.
+                        После отправки заявки на сайте координатор центра проводит консультацию, уточняет город и подходящий график занятий. Оплата производится по договору оказания услуг — наличными, банковской картой или через систему ЕРИП.
                     </div>
                 </details>
             </div>
@@ -1454,14 +1266,14 @@
                         Записаться на консультацию
                     </h2>
                     <p style="text-align: center; font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">
-                        Оставьте контактные данные — координатор а проведёт первичную консультацию, уточнит город, подходящий тип трансмиссии и доступные слоты на старт уже на этой неделе.
+                        Оставьте контактные данные — координатор центра проведёт первичную консультацию, уточнит город, подходящий тип трансмиссии и доступные слоты на ближайшие 5 дней.
                     </p>
 
                     <form id="bookingForm" novalidate>
                         <input type="text" name="name" class="input-style" placeholder="Имя" autocomplete="name" minlength="2" required>
                         <input type="tel" name="phone" class="input-style" placeholder="+375 (__) ___-__-__" autocomplete="tel" minlength="9" pattern="[0-9+\s()-]{9,20}" required>
                         <select name="program" class="input-style" aria-label="Направление программы">
-                            <option value="break">Индивидуальная программа возвращения за руль</option>
+                            <option value="break">5-дневная программа возвращения за руль</option>
                             <option value="traffic">Сложные развязки и плотный поток</option>
                             <option value="routes">Повседневные городские маршруты</option>
                             <option value="zero">Базовое обновление навыков</option>
@@ -1471,9 +1283,9 @@
                             <input type="checkbox" id="consentCheck" required style="width: 18px; height: 18px; margin-top: 2px; cursor: pointer; flex-shrink: 0; accent-color: #111214;">
                             <label for="consentCheck" style="font-size: 12px; color: var(--text-muted); line-height: 1.45; cursor: pointer;">
                                 Подтверждаю ознакомление и согласие с
-                                <button type="button" class="inline-doc-btn" data-modal="terms">Условиями оказания услуг</button>
+                                <a href="./terms.html" class="inline-doc-link">Условиями оказания услуг</a>
                                 и
-                                <button type="button" class="inline-doc-btn" data-modal="privacy">Политикой конфиденциальности</button>.
+                                <a href="./privacy.html" class="inline-doc-link">Политикой конфиденциальности</a>.
                             </label>
                         </div>
 
@@ -1482,25 +1294,15 @@
                         </button>
 
                         <div id="formSuccess" class="form-success" role="status" aria-live="polite">
-                            Заявка на консультацию принята. Координатор а «Прогресс Драйв» свяжется по указанному номеру в ближайшее рабочее время.
+                            Заявка на консультацию принята. Координатор центра «Прогресс Драйв» свяжется по указанному номеру в ближайшее рабочее время.
                         </div>
                     </form>
                 </div>
 
                 <div style="margin-top: 56px;">
-                    <h2 class="section-title" style="font-size: 22px;">Главный  в Минске</h2>
+                    <h2 class="section-title" style="font-size: 22px;">Главный центр в Минске</h2>
                     <p style="font-size: 14px; color: var(--text-muted);">г. Минск, ул. Веры Хоружей, 29 · Ежедневно 08:00 – 21:00</p>
-                    <div class="map-wrapper">
-                        <iframe
-                            title="Карта расположения а в Минске"
-                            src="https://yandex.by/map-widget/v1/?ll=27.567319%2C53.918458&pt=27.567319,53.918458,pm2blm&z=16"
-                            width="100%"
-                            height="100%"
-                            style="border: 0;"
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
+                    <div class="map-wrapper" id="mapContainer" data-map-src="https://yandex.by/map-widget/v1/?ll=27.567319%2C53.918458&pt=27.567319,53.918458,pm2blm&z=16"></div>
                 </div>
             </div>
         </section>
@@ -1523,15 +1325,15 @@
 
                 <div>
                     <div class="footer-title">Правовая информация</div>
-                    <button type="button" class="f-link" data-modal="terms">Условия оказания услуг</button>
-                    <button type="button" class="f-link" data-modal="privacy">Политика конфиденциальности</button>
-                    <button type="button" class="f-link" data-modal="refund">Порядок оплаты и возврата</button>
+                    <a href="./terms.html" class="f-link">Условия оказания услуг</a>
+                    <a href="./privacy.html" class="f-link">Политика конфиденциальности</a>
+                    <a href="./refund.html" class="f-link">Порядок оплаты и возврата</a>
                 </div>
 
                 <div>
                     <div class="footer-title">Контакты</div>
                     <a href="tel:+375296841379" class="f-link">+375 (29) 684-13-79</a>
-                    <a href="mailto:neetacro26@gmail.com" class="f-link">neetacro26@gmail.com</a>
+                    <a href="mailto:drivestudy27bel@gmail.com" class="f-link">drivestudy27bel@gmail.com</a>
                     <span style="display: block; font-size: 12px; color: #6B7280; margin-top: 12px;">
                         Способы оплаты: наличный расчёт, банковские карты, ЕРИП.
                     </span>
@@ -1545,17 +1347,6 @@
         </div>
     </footer>
 
-    <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="modalTitle" style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-main);"></h2>
-                <button type="button" class="modal-close" id="modalCloseTop" aria-label="Закрыть">×</button>
-            </div>
-            <div id="modalBody" class="modal-text"></div>
-            <button type="button" class="btn-primary" id="modalCloseBottom">Закрыть</button>
-        </div>
-    </div>
-
     <div id="cookie-banner" role="region" aria-label="Уведомление о cookie">
         <span>На сайте используются файлы cookie для корректной работы интерфейса и сохранения пользовательских настроек.</span>
         <button type="button" id="cookieAcceptBtn" class="btn-primary" style="padding: 9px 18px; font-size: 12px; white-space: nowrap;">
@@ -1566,58 +1357,7 @@
     <script>
         (function () {
             'use strict';
-
-            var legalDocs = {
-                privacy: {
-                    title: 'Политика конфиденциальности',
-                    body: 'ООО «Учебный Центр Прогресс» (УНП 192745908) обрабатывает персональные данные пользователей в соответствии с Законом Республики Беларусь №99-З «О защите персональных данных».\n\nУказанные в форме имя и номер телефона используются исключительно для обратной связи, проведения консультации, подбора направления практических занятий и согласования расписания с координатором. Данные не передаются третьим лицам и защищены в соответствии с внутренними регламентами центра.'
-                },
-                terms: {
-                    title: 'Условия оказания услуг',
-                    body: 'Настоящий сайт предоставляет справочную информацию о 5-дневной программе возвращения за руль и направлениях практических занятий по вождению легковых автомобилей ООО «Учебный Центр Прогресс».\n\nЦентр проводит исключительно практические занятия по совершенствованию навыков управления автомобилем для действующих водителей и не оказывает государственных, административных услуг или услуг по оформлению документов. Конкретный объём занятий, расписание, выбор типа трансмиссии (АКПП/МКПП) и стоимость фиксируются в индивидуальном договоре оказания услуг.'
-                },
-                refund: {
-                    title: 'Порядок оплаты и возврата',
-                    body: 'Оплата занятий производится на основании договора наличными, банковской картой или через систему ЕРИП.\n\nВ случае досрочного отказа от продолжения занятий неиспользованный остаток предоплаты возвращается заказчику на банковские реквизиты в течение 10 рабочих дней с момента подачи письменного заявления.'
-                }
-            };
-
-            var modalOverlay = document.getElementById('modalOverlay');
-            var modalTitle = document.getElementById('modalTitle');
-            var modalBody = document.getElementById('modalBody');
-
-            function openModal(key) {
-                var doc = legalDocs[key];
-                if (!doc) return;
-                modalTitle.textContent = doc.title;
-                modalBody.textContent = doc.body;
-                modalOverlay.style.display = 'flex';
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeModal() {
-                modalOverlay.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-
-            document.querySelectorAll('[data-modal]').forEach(function (btn) {
-                btn.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    openModal(btn.getAttribute('data-modal'));
-                });
-            });
-
-            document.getElementById('modalCloseTop').addEventListener('click', closeModal);
-            document.getElementById('modalCloseBottom').addEventListener('click', closeModal);
-            modalOverlay.addEventListener('click', function (e) {
-                if (e.target === modalOverlay) closeModal();
-            });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && modalOverlay.style.display === 'flex') {
-                    closeModal();
-                }
-            });
+            if (window.__appMounted) return;
 
             var cookieBanner = document.getElementById('cookie-banner');
             var cookieBtn = document.getElementById('cookieAcceptBtn');
@@ -1650,8 +1390,40 @@
                         submitBtn.style.background = '#10B981';
                         submitBtn.style.color = '#FFFFFF';
                         successBox.style.display = 'block';
-                    }, 600);
+                    }, 550);
                 });
+            }
+
+            var mapBox = document.getElementById('mapContainer');
+            if (mapBox) {
+                var mapLoaded = false;
+                var loadMap = function () {
+                    if (mapLoaded || window.__appMounted) return;
+                    mapLoaded = true;
+                    var ifr = document.createElement('iframe');
+                    ifr.title = 'Карта расположения центра в Минске';
+                    ifr.src = mapBox.getAttribute('data-map-src');
+                    ifr.width = '100%';
+                    ifr.height = '100%';
+                    ifr.style.border = '0';
+                    ifr.loading = 'lazy';
+                    ifr.referrerPolicy = 'no-referrer-when-downgrade';
+                    mapBox.appendChild(ifr);
+                };
+                if ('IntersectionObserver' in window) {
+                    var io = new IntersectionObserver(function (entries) {
+                        for (var i = 0; i < entries.length; i++) {
+                            if (entries[i].isIntersecting) {
+                                loadMap();
+                                io.disconnect();
+                                break;
+                            }
+                        }
+                    }, { rootMargin: '200px' });
+                    io.observe(mapBox);
+                } else {
+                    loadMap();
+                }
             }
         })();
     </script>
